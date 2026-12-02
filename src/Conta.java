@@ -1,5 +1,8 @@
 
-package sistema.banco.java;
+import javax.swing.JOptionPane;
+
+
+
 
 
 public class Conta {
@@ -28,7 +31,11 @@ public class Conta {
         if (valor > 0){
             this.saldo = valor + this.saldo;
         }else{
-            System.out.println("Valor Inválido!");
+           JOptionPane.showMessageDialog(
+            null,"Valor inválido!",
+                   "ERRO",
+                    JOptionPane.INFORMATION_MESSAGE
+                    );
         }
     }
         public boolean sacar(double valor){
@@ -36,13 +43,21 @@ public class Conta {
             this.saldo = this.saldo - valor;
             return true;
            }else{
-                   System.out.println("Saldo insuficiente!");
+                   JOptionPane.showMessageDialog(
+            null,"Saldo insuficiente!",
+                   "ERRO",
+                    JOptionPane.INFORMATION_MESSAGE
+                    );
                    return false;
                    }
         }
         public void exibirSaldo(){
-            System.out.println("Conta" +numero+ " - " 
-                    +titular+ " | Saldo: R$ " +String.format("%.2f", saldo));
+            JOptionPane.showMessageDialog(
+            null,"Conta " +numero+ " - " 
+                    +titular+ " | Saldo: R$ " +String.format("%.2f", saldo),
+                    " ",
+            JOptionPane.INFORMATION_MESSAGE
+                    );
         }
     }
 

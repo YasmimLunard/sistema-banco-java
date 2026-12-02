@@ -1,5 +1,8 @@
 
-package sistema.banco.java;
+import javax.swing.JOptionPane;
+
+
+
 
 
 public class ContaPoupanca extends Conta implements FechamentoMensal{
@@ -12,7 +15,12 @@ public class ContaPoupanca extends Conta implements FechamentoMensal{
     public void aplicarJuros(){
         double juros = getSaldo() * taxaJuros;
         super.depositar(juros);
-        System.out.println("Juros de R$ " +String.format("%.2f", juros)+ " aplicados na conta " +getNumero());
+        JOptionPane.showMessageDialog(
+            null,"Juros de R$ " +String.format("%.2f", juros)+ 
+                    " aplicados na conta " +getNumero(),
+                    " ",
+            JOptionPane.INFORMATION_MESSAGE
+                    );
        
     }
  
